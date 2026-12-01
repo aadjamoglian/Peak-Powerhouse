@@ -21,7 +21,7 @@ cursor.execute("CREATE DATABASE IF NOT EXISTS peak_ph_db")
 cursor.execute("USE peak_ph_db")
 
 # Run DDL script
-with open("peak_powerhouse_ddl_new.sql", "r") as sql_file:
+with open("peak_powerhouse_ddl.sql", "r") as sql_file:
         result = subprocess.run(
         [
             "mysql",

@@ -121,17 +121,6 @@ class PeakPowerhouseQueries(object):
         results = self.cursor.fetchall()
         return results
 
-    # Old method before stored procedure
-    # def add_sales_detail(self, transaction_id, product_id, quantity):
-    #     """Add a product to a sale and return the new sales_details_id."""
-    #     sql = """
-    #         INSERT INTO sales_details(sales_transaction_id, products_product_id, quantity)
-    #         VALUES (%s, %s, %s);
-    #     """
-    #     self.cursor.execute(sql, (transaction_id, product_id, quantity))
-    #     self._commit()
-    #     return self.cursor.lastrowid
-
     def add_sales_detail(self, transaction_id, product_id, quantity):
         """Add a product to a sale and return the new sales_details_id."""
         sql = "CALL sp_AddSalesDetails(%s, %s, %s, @new_id)"
@@ -145,35 +134,12 @@ class PeakPowerhouseQueries(object):
         self._commit()
         return new_id
 
-    # Old update sales quantity before stored procedure
-    # def update_sales_detail_quantity(self, details_id, new_quantity):
-    #     """Update the quantity of a sales detail."""
-    #     sql = """
-    #         UPDATE sales_details
-    #         SET quantity = %s
-    #         WHERE sales_details_id = %s;
-    #     """
-    #     self.cursor.execute(sql, (new_quantity, details_id))
-    #     self._commit()
-    #     return self.cursor.rowcount
-
     def update_sales_detail_quantity(self, details_id, new_quantity):
         """Update the quantity of a sales detail."""
         sql = "CALL sp_UpdateSalesDetailsQuantity(%s, %s)"
         self.cursor.execute(sql, (details_id, new_quantity))
         self._commit()
         return self.cursor.rowcount
-
-    # Old version
-    # def delete_sales_detail(self, details_id):
-    #     """Delete a sales detail by its ID."""
-    #     sql = """
-    #         DELETE FROM sales_details
-    #         WHERE sales_details_id = %s;
-    #     """
-    #     self.cursor.execute(sql, (details_id,))
-    #     self._commit()
-    #     return self.cursor.rowcount
 
     def delete_sales_detail(self, details_id):
         """Delete a sales detail by its ID."""
