@@ -49,6 +49,7 @@ For MacOS:
 Note this shell script will create a virtual environment, activate the environment, install modules,
 load ddl and stored procedures to database, and even run the command line application for you!
 If you need to run the application again after initial installation use the command below.
+*ATTENTION* This quick install contains a mysql command line dependency!
 
 ## Run the Application
 
