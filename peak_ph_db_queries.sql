@@ -31,14 +31,11 @@ SELECT * FROM sales_details;
 
 /* Insert query to add a sales detail */
 /* the %s are placeholders for values that will be passed in */
-INSERT INTO sales_details (sales_transaction_id, products_product_id, quantity)
-VALUES (%s, %s, %s);
+CALL sp_AddSalesDetails(%s, %s, %s, @new_id);
+SELECT @new_id;
 
 /* Update query to modify the quantity of a sales detail */
-UPDATE sales_details
-SET quantity = %s
-WHERE sales_details_id = %s;
+CALL sp_UpdateSalesDetailsQuantity(%s, %s);
 
 /* Delete a sales detail using its ID */
-DELETE FROM sales_details
-WHERE sales_details_id = %s;
+CALL sp_DeleteSalesDetails(%s);
