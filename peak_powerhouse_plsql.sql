@@ -44,5 +44,79 @@ BEGIN
     WHERE sales_details_id = details_id;
 END //
 
+############################################
+## TRIGGER ON INSERT INTO SALES DETAILS
+############################################
+DROP TRIGGER IF EXISTS trg_sales_details_insert//
+CREATE TRIGGER trg_sales_details_insert
+AFTER INSERT ON `peak_ph_db`.`sales_details`
+FOR EACH ROW
+BEGIN
+    UPDATE `peak_ph_db`.`sales` AS s
+    SET s.sale_total = (
+            SELECT IFNULL(
+                SUM(p.product_price * sd.quantity * 1.1025), 
+                0
+            )
+            FROM `peak_ph_db`.`sales_details` sd
+            JOIN `peak_ph_db`.`products` p 
+            ON sd.products_product_id = p.product_id
+            WHERE sd.sales_transaction_id = NEW.sales_transaction_id
+    )
+    WHERE s.transaction_id = NEW.sales_transaction_id;
+
+END //
+
+############################################
+## TRIGGER ON UPDATE IN SALES DETAILS
+############################################
+DROP TRIGGER IF EXISTS trg_sales_details_update//
+CREATE TRIGGER trg_sales_details_update
+AFTER UPDATE ON `peak_ph_db`.`sales_details`
+FOR EACH ROW
+BEGIN
+    UPDATE `peak_ph_db`.`sales` AS s
+    SET s.sale_total = (
+            SELECT IFNULL(
+                SUM(p.product_price * sd.quantity * 1.1025), 
+                0
+            )
+            FROM `peak_ph_db`.`sales_details` sd
+            JOIN `peak_ph_db`.`products` p 
+            ON sd.products_product_id = p.product_id
+            WHERE sd.sales_transaction_id = NEW.sales_transaction_id
+    )
+    WHERE s.transaction_id = NEW.sales_transaction_id;
+
+END //
+
+############################################
+## TRIGGER ON DELETE IN SALES DETAILS
+############################################
+DROP TRIGGER IF EXISTS trg_sales_details_delete//
+CREATE TRIGGER trg_sales_details_delete
+AFTER DELETE ON `peak_ph_db`.`sales_details`
+FOR EACH ROW
+BEGIN
+    UPDATE `peak_ph_db`.`sales` AS s
+    SET s.sale_total = (
+            SELECT IFNULL(
+                SUM(p.product_price * sd.quantity * 1.1025), 
+                0
+            )
+            FROM `peak_ph_db`.`sales_details` sd
+            JOIN `peak_ph_db`.`products` p 
+            ON sd.products_product_id = p.product_id
+            WHERE sd.sales_transaction_id = OLD.sales_transaction_id
+    )
+    WHERE s.transaction_id = OLD.sales_transaction_id;
+
+    -- Delete sale if total is zero
+    DELETE FROM `peak_ph_db`.`sales`
+    WHERE transaction_id = OLD.sales_transaction_id
+    AND sale_total = 0;
+
+END //
+
 DELIMITER ;
 
