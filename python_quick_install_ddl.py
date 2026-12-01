@@ -20,34 +20,22 @@ cursor.execute("CREATE DATABASE IF NOT EXISTS peak_ph_db")
 
 cursor.execute("USE peak_ph_db")
 
-# Run DDL script
-with open("peak_powerhouse_ddl.sql", "r") as sql_file:
-        result = subprocess.run(
-        [
-            "mysql",
-            "-h", os.getenv('DB_HOST'),
-            "-u", os.getenv('DB_USERNAME'),
-            "-p" + os.getenv('DB_PASSWORD'),
-            "peak_ph_db"
-        ],
-        stdin=sql_file,
-        text=True
+scripts = ["peak_powerhouse_ddl.sql", "peak_powerhouse_plsql.sql"]
 
-    )
+for script in scripts:
+    with open(script, "r") as sql_file:
+            result = subprocess.run(
+            [
+                "mysql",
+                "-h", os.getenv('DB_HOST'),
+                "-u", os.getenv('DB_USERNAME'),
+                "-p" + os.getenv('DB_PASSWORD'),
+                "peak_ph_db"
+            ],
+            stdin=sql_file,
+            text=True
 
-with open("peak_powerhouse_plsql.sql", "r") as sql_file:
-    result = subprocess.run(
-        [
-            "mysql",
-            "-h", os.getenv('DB_HOST'),
-            "-u", os.getenv('DB_USERNAME'),
-            "-p" + os.getenv('DB_PASSWORD'),
-            "peak_ph_db"
-        ],
-        stdin=sql_file,
-        text=True
-
-    )
+        )
 
 cursor.close()
 conn.close()
