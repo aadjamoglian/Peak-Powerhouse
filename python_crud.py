@@ -129,7 +129,7 @@ class PeakPowerhouseQueries(object):
         sql = """
         select employee_id, employee_fname, employee_lname, SUM(sale_total)
         from employees
-        left join sales
+        inner join sales
         on employees.employee_id = sales.employees_employee_id
         group by employee_id
         """

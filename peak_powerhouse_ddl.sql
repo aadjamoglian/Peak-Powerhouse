@@ -228,11 +228,82 @@ BEGIN
         -- Inserts for  `peak_ph_db`.`employees`
         -- -----------------------------------------------------
         INSERT INTO `peak_ph_db`.`employees` (employee_phone, employee_email, employee_address, employee_fname, employee_lname, locations_location_id, roles_role_id)
-        VALUES ('4599380912', 'nruggiero0@cbc.ca', '08 Kings Alley', 'Nixie', 'Ruggiero', (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'), (SELECT role_id FROM roles WHERE role_name = 'Front Desk Associate')),
-        ('6225078723', 'eempleton1@behance.net', '8257 Weeping Birch Place', 'Ebony', 'Empleton', (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'), (SELECT role_id FROM roles WHERE role_name = 'General Manager')),
-        ('7687192767', 'awhitcher2@guardian.co.uk', '1017 Debs Court', 'Alie', 'Whitcher', (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'), (SELECT role_id FROM roles WHERE role_name = 'Assistant Manager')),
-        ('3335204235', 'mmadill3@booking.com', '836 Declaration Trail', 'Myrtia', 'Madill', (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'), (SELECT role_id FROM roles WHERE role_name = 'Maintenance Technician')),
-        ('2795868841', 'jbohlens4@etsy.com', '5 Petterle Alley', 'Jolene', 'Bohlens', (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'), (SELECT role_id FROM roles WHERE role_name = 'Janitor'));
+        VALUES 
+        -- =====================================================
+        -- LOCATION 1: BURBANK
+        -- 1060 W Alameda Ave, Burbank, CA 91506
+        -- Original employees - PRESERVED
+        -- =====================================================
+
+        ('4599380912', 'nruggiero0@cbc.ca', '08 Kings Alley', 'Nixie', 'Ruggiero',
+        (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Front Desk Associate')),
+
+        ('6225078723', 'eempleton1@behance.net', '8257 Weeping Birch Place', 'Ebony', 'Empleton',
+        (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'General Manager')),
+
+        ('7687192767', 'awhitcher2@guardian.co.uk', '1017 Debs Court', 'Alie', 'Whitcher',
+        (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Assistant Manager')),
+
+        ('3335204235', 'mmadill3@booking.com', '836 Declaration Trail', 'Myrtia', 'Madill',
+        (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Maintenance Technician')),
+
+        ('2795868841', 'jbohlens4@etsy.com', '5 Petterle Alley', 'Jolene', 'Bohlens',
+        (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Janitor')),
+
+        -- =====================================================
+        -- LOCATION 2: NORTH HOLLYWOOD
+        -- 6150 Laurel Canyon Blvd, North Hollywood, CA 91506
+        -- =====================================================
+
+        ('8185550131', 'daniel.foster@example.com', '125 Oak Street, North Hollywood, CA', 'Daniel', 'Foster',
+        (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Front Desk Associate')),
+
+        ('8185550132', 'sophia.reed@example.com', '842 Magnolia Avenue, North Hollywood, CA', 'Sophia', 'Reed',
+        (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'General Manager')),
+
+        ('8185550133', 'gabriel.morris@example.com', '319 Cedar Lane, North Hollywood, CA', 'Gabriel', 'Morris',
+        (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Assistant Manager')),
+
+        ('8185550134', 'victoria.brooks@example.com', '721 Palm Drive, North Hollywood, CA', 'Victoria', 'Brooks',
+        (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Maintenance Technician')),
+
+        ('8185550135', 'andrew.bell@example.com', '93 Elm Street, North Hollywood, CA', 'Andrew', 'Bell',
+        (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Janitor')),
+
+        -- =====================================================
+        -- LOCATION 3: VALLEY GLEN
+        -- 12811 Victory Blvd, Valley Glen, CA 91506
+        -- =====================================================
+
+        ('8185550136', 'natalie.ward@example.com', '456 Victory Boulevard, Valley Glen, CA', 'Natalie', 'Ward',
+        (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Front Desk Associate')),
+
+        ('8185550137', 'christopher.gray@example.com', '812 Flower Street, Valley Glen, CA', 'Christopher', 'Gray',
+        (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'General Manager')),
+
+        ('8185550138', 'lily.ramirez@example.com', '214 Cypress Avenue, Valley Glen, CA', 'Lily', 'Ramirez',
+        (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Assistant Manager')),
+
+        ('8185550139', 'michael.cox@example.com', '639 Verdugo Avenue, Valley Glen, CA', 'Michael', 'Cox',
+        (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Maintenance Technician')),
+
+        ('8185550140', 'zoe.howard@example.com', '182 Evergreen Street, Valley Glen, CA', 'Zoe', 'Howard',
+        (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'),
+        (SELECT role_id FROM roles WHERE role_name = 'Janitor'));
 
         -- -----------------------------------------------------
         -- Table `peak_ph_db`.`memberships`
@@ -258,7 +329,27 @@ BEGIN
         INSERT INTO `peak_ph_db`.`products` (product_name, product_description, product_price, product_cost)
         VALUES ('Energy Drink', 'Super caffeinated sugary power bomb of a drink!', 4.99, 1.75),
         ('Pre-Workout Shot', 'Dry scooped directly into the customer\'s mouth.', 2.99, 1.00),
-        ('Snickers Bar', 'You are not you when you are hungry.', 2.99, 0.99);
+        ('Snickers Bar', 'You are not you when you are hungry.', 2.99, 0.99),
+        ('Protein Shake', 'Creamy protein-packed shake to fuel your gains!', 5.99, 2.25),
+        ('Whey Protein Bar', 'A delicious high-protein snack for muscle recovery.', 3.49, 1.40),
+        ('Creatine Monohydrate', 'A daily supplement to support strength and performance.', 19.99, 8.50),
+        ('BCAA Drink', 'Refreshing amino acid drink for your workout session.', 4.49, 1.80),
+        ('Chocolate Chip Protein Cookie', 'Soft baked cookie with a protein-packed twist.', 3.99, 1.55),
+        ('Pre-Workout Powder', 'A powerful pre-training blend to get you energized.', 29.99, 12.50),
+        ('Electrolyte Drink', 'Hydrating sports drink to replenish essential electrolytes.', 3.49, 1.10),
+        ('Peanut Butter Protein Cup', 'Rich peanut butter covered in delicious chocolate.', 2.99, 1.05),
+        ('Protein Pancake Mix', 'High-protein pancake mix for a stronger breakfast.', 12.99, 5.25),
+        ('Shaker Bottle', 'Durable mixing bottle with a built-in blending mechanism.', 9.99, 3.75),
+        ('Gym Towel', 'Soft and absorbent towel for your toughest workouts.', 7.99, 2.50),
+        ('Resistance Bands', 'Versatile resistance bands for strength and mobility training.', 14.99, 5.50),
+        ('Lifting Straps', 'Improve your grip and tackle heavier lifts.', 11.99, 4.25),
+        ('Wrist Wraps', 'Supportive wrist wraps for heavy pressing movements.', 16.99, 6.75),
+        ('Foam Roller', 'Relieve muscle tension and improve post-workout recovery.', 24.99, 10.00),
+        ('Liquid Chalk', 'Improve your grip during heavy lifting sessions.', 8.99, 3.20),
+        ('Gym Gloves', 'Comfortable training gloves with padded palm protection.', 17.99, 7.00),
+        ('Jump Rope', 'Lightweight speed rope for cardio and conditioning.', 12.99, 4.50),
+        ('Lifting Belt', 'Provide core support during heavy compound lifts.', 34.99, 15.00),
+        ('Protein Oatmeal', 'A convenient high-protein breakfast to start your day.', 4.99, 1.90);
 
         -- -----------------------------------------------------
         -- Table `peak_ph_db`.`sales`
