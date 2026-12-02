@@ -8,7 +8,7 @@ import pyfiglet
 load_dotenv()
 
 def print_menu():
-    print()
+    print("\nMenu Options:")
     print("1. View Tables")
     print("2. Insert Sales Details")
     print("3. Update Sales Details")
