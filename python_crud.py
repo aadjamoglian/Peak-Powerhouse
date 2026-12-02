@@ -6,6 +6,8 @@
 """
 
 import mysql.connector
+import plotext as plt
+import math
 
 class PeakPowerhouseQueries(object):
     """Python app that queries various relationships in peak_ph_db"""
@@ -158,3 +160,14 @@ class PeakPowerhouseQueries(object):
 
         self._commit()
         return True
+
+    def print_graph(self):
+        """Print test graph"""
+        plt.title("Graph Title")
+        plt.xlabel("X Label")
+        plt.ylabel("Y Label")
+        plt.bar(
+            ["Python", "C++", "Rust", "Go"],
+            [85, 70, 60, 45]
+        )
+        plt.show()
