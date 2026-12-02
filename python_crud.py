@@ -123,6 +123,20 @@ class PeakPowerhouseQueries(object):
         results = self.cursor.fetchall()
         return results
 
+    def get_sales_by_employee(self):
+        """Get sales by employee"""
+
+        sql = """
+        select employee_id, employee_fname, employee_lname, SUM(sale_total)
+        from employees
+        left join sales
+        on employees.employee_id = sales.employees_employee_id
+        group by employee_id
+        """
+        self.cursor.execute(sql)
+        results = self.cursor.fetchall()
+        return results
+
     def add_sales_detail(self, transaction_id, product_id, quantity):
         """Add a product to a sale and return the new sales_details_id."""
         sql = "CALL sp_AddSalesDetails(%s, %s, %s, @new_id)"
@@ -161,13 +175,52 @@ class PeakPowerhouseQueries(object):
         self._commit()
         return True
 
-    def print_graph(self):
-        """Print test graph"""
-        plt.title("Graph Title")
-        plt.xlabel("X Label")
-        plt.ylabel("Y Label")
+    def print_graph_sales_by_location(self):
+        """Print Sales By Location graph"""
+        locations = self.get_sales_by_location()
+        locations_streets = []
+        sales = []
+        for location in locations:
+            location_street = location[1].split(",")[0]
+            locations_streets.append(location_street)
+
+            sale = location[2]
+            if sale is None:
+                sales.append(0)
+            else:
+                sales.append(float(sale))
+
+        plt.title("Sales By Location")
+        plt.xlabel("Locations")
+        plt.ylabel("Sales")
+
         plt.bar(
-            ["Python", "C++", "Rust", "Go"],
-            [85, 70, 60, 45]
+            locations_streets,
+            sales
+        )
+        plt.show()
+
+    def print_graph_sales_by_employee(self):
+        """Print Sales By Employee graph"""
+        employees = self.get_sales_by_employee()
+        employee_names = []
+        sales = []
+        for employee in employees:
+            employee_fullName = employee[1] + " " + employee[2]
+            employee_names.append(employee_fullName)
+
+            sale = employee[3]
+            if sale is None:
+                sales.append(0)
+            else:
+                sales.append(float(sale))
+
+        plt.title("Sales By Employee")
+        plt.xlabel("Employees")
+        plt.ylabel("Sales")
+
+        plt.bar(
+            employee_names,
+            sales
         )
         plt.show()

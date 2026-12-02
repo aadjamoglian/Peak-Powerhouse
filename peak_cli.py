@@ -28,7 +28,7 @@ def print_saved_queries():
         print(f"{index}. View {query} table")
 
 def print_graph_options():
-    graphs = ['Sales By Location']
+    graphs = ['Sales By Location', 'Sales By Employee']
     for index, graph in enumerate(graphs, start=1):
         print(f"{index}. View {graph} graph")
 
@@ -168,7 +168,16 @@ def main():
             print()
             
             if graph_choice == "1":
-                q.print_graph()
+                q.print_graph_sales_by_location()
+
+            elif graph_choice == "2":
+                q.print_graph_sales_by_employee()
+
+            elif graph_choice == "0":
+                print("Exiting graph options...")
+
+            else:
+                print("Invalid option, returning to main menu...")
 
 
         elif choice == "9":
