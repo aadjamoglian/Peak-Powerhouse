@@ -13,7 +13,7 @@ def print_menu():
     print("3. Update Sales Details")
     print("4. Delete Sales Details")
     print("5. Other Saved Queries")
-    print("6. Print Graph")
+    print("6. BI Graphs")
     print("9. Reset DB")
     print("0. Exit")
 
@@ -26,6 +26,11 @@ def print_saved_queries():
     queries = ['Sales By Location']
     for index, query in enumerate(queries, start=1):
         print(f"{index}. View {query} table")
+
+def print_graph_options():
+    graphs = ['Sales By Location']
+    for index, graph in enumerate(graphs, start=1):
+        print(f"{index}. View {graph} graph")
 
 def main():
     conn = mysql.connector.connect(
@@ -156,8 +161,15 @@ def main():
                 print("Invalid option...")
 
         elif choice == "6":
+            print("\nGraph Options")
+            print_graph_options()
+            print("0. Exit")
+            graph_choice = input("Choose an option: ")
             print()
-            q.print_graph()
+            
+            if graph_choice == "1":
+                q.print_graph()
+
 
         elif choice == "9":
             print("Reseting database now...")
