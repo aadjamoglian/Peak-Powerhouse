@@ -2,12 +2,13 @@ import os
 from dotenv import load_dotenv
 import mysql.connector
 from python_crud import PeakPowerhouseQueries
+import pyfiglet
 
 # Load username and password from .env file
 load_dotenv()
 
 def print_menu():
-    print("\nPeak Powerhouse Gym Database")
+    print()
     print("1. View Tables")
     print("2. Insert Sales Details")
     print("3. Update Sales Details")
@@ -43,6 +44,9 @@ def main():
     cursor = conn.cursor()
 
     q = PeakPowerhouseQueries(cursor, conn)
+
+    ascii_art = pyfiglet.figlet_format("Peak Powerhouse Gym Database")
+    print(ascii_art)
 
     while True:
         print_menu()
