@@ -177,6 +177,9 @@ class PeakPowerhouseQueries(object):
 
     def print_graph_sales_by_location(self):
         """Print Sales By Location graph"""
+        plt.clear_figure()
+        plt.plotsize(100, 18)
+
         locations = self.get_sales_by_location()
         locations_streets = []
         sales = []
@@ -202,6 +205,9 @@ class PeakPowerhouseQueries(object):
 
     def print_graph_sales_by_employee(self):
         """Print Sales By Employee graph"""
+        plt.clear_figure()
+        plt.plotsize(100, 14)
+
         employees = self.get_sales_by_employee()
         employee_names = []
         sales = []
