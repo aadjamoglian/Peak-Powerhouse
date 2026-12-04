@@ -45,6 +45,68 @@ BEGIN
 END //
 
 ############################################
+## GET SALES DETAILS BY TRANSACTION ID
+############################################
+DROP PROCEDURE IF EXISTS sp_GetSalesDetailsBySale//
+
+CREATE PROCEDURE sp_GetSalesDetailsBySale(
+    IN trans_id INT
+)
+BEGIN
+    SELECT sales_details_id, quantity, sales_transaction_id, products_product_id
+    FROM sales_details
+    WHERE sales_transaction_id = trans_id;
+END //
+
+############################################
+## ADD SALE
+############################################
+DROP PROCEDURE IF EXISTS sp_AddSale//
+CREATE PROCEDURE sp_AddSale(
+    IN member_id INT,
+    IN employee_id INT,
+    IN location_id INT,
+    OUT transaction_id INT
+)
+BEGIN
+    INSERT INTO `peak_ph_db`.`sales`(members_member_id, employees_employee_id, locations_location_id)
+    VALUES(member_id, employee_id, location_id);
+
+    SELECT LAST_INSERT_ID() INTO transaction_id;
+END //
+
+
+############################################
+## UPDATE SALE
+############################################
+DROP PROCEDURE IF EXISTS sp_UpdateSale//
+CREATE PROCEDURE sp_UpdateSale(
+    IN trans_id INT,
+    IN member_id INT,
+    IN employee_id INT,
+    IN location_id INT
+)
+BEGIN
+    UPDATE sales
+    SET members_member_id = member_id,
+    employees_employee_id = employee_id,
+    locations_location_id = location_id
+    WHERE transaction_id = trans_id;
+END //
+
+############################################
+## DELETE SALE
+############################################
+DROP PROCEDURE IF EXISTS sp_DeleteSale//
+CREATE PROCEDURE sp_DeleteSale(
+    IN trans_id INT
+)
+BEGIN
+    DELETE FROM sales
+    WHERE transaction_id = trans_id;
+END //
+
+############################################
 ## TRIGGER ON INSERT INTO SALES DETAILS
 ############################################
 DROP TRIGGER IF EXISTS trg_sales_details_insert//

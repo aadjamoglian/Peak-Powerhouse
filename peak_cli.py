@@ -13,9 +13,12 @@ def print_menu():
     print("2. Insert Sales Details")
     print("3. Update Sales Details")
     print("4. Delete Sales Details")
-    print("5. Other Saved Queries")
-    print("6. BI Graphs")
-    print("9. Reset DB")
+    print("5. Add Sale")
+    print("6. Update Sale")
+    print("7. Delete Sale")
+    print("8. Other Saved Queries")
+    print("9. BI Graphs")
+    print("10. Reset DB")
     print("0. Exit")
 
 def print_view_table_menu():
@@ -50,13 +53,13 @@ def main():
 
     while True:
         print_menu()
-        choice = input("Choose an option: ")
+        choice = input("\nChoose an option: ")
 
         if choice == "1":
             print("\n Table Options:")
             print_view_table_menu()
             print("0. Exit")
-            view_choice = input("Choose an option: ")
+            view_choice = input("\nChoose an option: ")
             
             if view_choice == "1":
                 locations = q.get_all_locations()
@@ -147,10 +150,94 @@ def main():
             q.delete_sales_detail(delete_id)
 
         elif choice == "5":
+            print()
+            members = q.get_all_members()
+            for member in members:
+                print(f"Id: {member[0]}, Name: {member[1]} {member[2]}")
+            member_id = input("Enter a member Id: ")
+
+            print()
+            employees = q.get_all_employees()
+            for employee in employees:
+                print(f"Id: {employee[0]}, Name: {employee[1]} {employee[2]}")
+            employee_id = input("Enter an employee Id: ")
+
+            print()
+            locations = q.get_all_locations()
+            for location in locations:
+                print(f"Id: {location[0]}, Address: {location[1]}")
+            location_id = input("Enter an location Id: ")
+
+            new_id = q.add_sale(member_id, employee_id, location_id)
+
+            if new_id is not None:
+                print(f"Sale Id: {new_id} added")
+
+        elif choice == "6":
+            print()
+            sales = q.get_all_sales()
+            for sale in sales:
+                print(f"Sale Id: {sale[0]}, Total: {sale[1]}, Member Id: {sale[2]}, Employee Id: {sale[3]}, Location Id: {sale[4]}")
+            
+            trans_id = input("\nEnter Sale Id for sale you want to update: ")
+
+            print()
+            members = q.get_all_members()
+            for member in members:
+                print(f"Id: {member[0]}, Name: {member[1]} {member[2]}")
+            member_id = input("\nEnter a member Id: ")
+
+            print()
+            employees = q.get_all_employees()
+            for employee in employees:
+                print(f"Id: {employee[0]}, Name: {employee[1]} {employee[2]}")
+            employee_id = input("\nEnter an employee Id: ")
+
+            print()
+            locations = q.get_all_locations()
+            for location in locations:
+                print(f"Id: {location[0]}, Address: {location[1]}")
+            location_id = input("\nEnter an location Id: ")
+
+            rowcount = q.update_sale(trans_id, member_id, employee_id, location_id)
+
+            if rowcount is not None:
+                print(f"{rowcount} row affected.")
+
+
+        elif choice == "7":
+            print()
+            sales = q.get_all_sales()
+            for sale in sales:
+                print(f"Sale Id: {sale[0]}, Total: {sale[1]}, Member Id: {sale[2]}, Employee Id: {sale[3]}, Location Id: {sale[4]}")
+            
+            sale_id = input("Enter Sale Id for sale you want to delete: ")
+
+            sales_details = q.get_sales_details_for_sale(sale_id)
+            sales_details_count = len(sales_details)
+
+            print()
+            print(f"There are {sales_details_count} sales details associated with this sale.")
+            print()
+            confirm = input("Are you sure you want to delete this sale and relates sales details? (Y/N) ")
+
+            if confirm == "Y":
+                for sales_detail in sales_details:
+                    q.delete_sales_detail(sales_detail[0])
+                q.delete_sale(sale_id)
+                
+
+            elif confirm == "N":
+                print("Returning to main menu...")
+
+            else:
+                print("Invalid option, returning to main menu...")
+
+        elif choice == "8":
             print("\nSaved Query Options")
             print_saved_queries()
             print("0. Exit")
-            query_choice = input("Choose an option: ")
+            query_choice = input("\nChoose an option: ")
 
             if query_choice == "1":
                 rows = q.get_sales_by_location()
@@ -164,7 +251,7 @@ def main():
             else:
                 print("Invalid option...")
 
-        elif choice == "6":
+        elif choice == "9":
             print("\nGraph Options")
             print_graph_options()
             print("0. Exit")
@@ -184,7 +271,7 @@ def main():
                 print("Invalid option, returning to main menu...")
 
 
-        elif choice == "9":
+        elif choice == "10":
             print("Reseting database now...")
             q.reset_database()
             
