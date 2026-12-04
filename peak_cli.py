@@ -33,6 +33,40 @@ def print_graph_options():
     for index, graph in enumerate(graphs, start=1):
         print(f"{index}. View {graph} graph")
 
+def get_valid_id(prompt, valid_ids):
+    while True:
+        user_input = input(prompt).strip()
+
+        if user_input == "0":
+            print("Operation cancelled. Returning to main menu.")
+            return None
+
+        if user_input in valid_ids:
+            return user_input
+
+        print("Invalid ID. Please select an ID from the list above.")
+
+# Validate quantity and allow users to cancel
+def get_valid_quantity(prompt):
+    while True:
+        user_input = input(prompt).strip()
+
+        if user_input == "0":
+            print("Operation cancelled. Returning to main menu.")
+            return None
+
+        try:
+            quantity = int(user_input)
+
+            if quantity >= 1:
+                return quantity
+
+        except ValueError:
+            pass
+
+        print("Invalid quantity. Please enter a whole number of 1 or greater, or enter 0 to cancel.")
+
+
 def main():
     conn = mysql.connector.connect(
         host = os.getenv('DB_HOST'),
@@ -115,36 +149,211 @@ def main():
 
         elif choice == "2":
             sales = q.get_all_sales()
-            print("\nTransactions Ids:")
+            print("\nTransaction IDs:")
             for sale in sales:
                 print(sale[0])
-            transaction_id = input("\nEnter transaction id to add sales details for: ")
+
+            valid_ids = [str(sale[0]) for sale in sales]
+
+            transaction_id = get_valid_id(
+                "\nEnter transaction ID from the list above (0 to cancel): ",
+                valid_ids
+            )
+
+            if transaction_id is None:
+                continue
+
+            # Display existing products in the selected sale
+            sales_details = q.get_all_sales_details()
+            print(f"\nCurrent products in Sale {transaction_id}:")
+            for detail in sales_details:
+                if str(detail[1]) == transaction_id:
+                    print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]})")
 
             products = q.get_all_products()
             print("\nProducts: ")
             for product in products:
                 print(f"{product[0]} - {product[1]} ({product[2]}), Price: {product[3]}, Cost: {product[4]}")
-            product_id = input("\nEnter product id to add product to sales details: ")
 
-            quantity = input("\nEnter quantity for product to be added: ")
-            q.add_sales_detail(transaction_id, product_id, quantity)
+            valid_product_ids = [str(product[0]) for product in products]
+
+            product_id = get_valid_id(
+                "\nEnter product ID from the list above (0 to cancel): ",
+                valid_product_ids
+            )
+
+            if product_id is None:
+                continue
+
+            quantity = get_valid_quantity(
+                "\nEnter quantity for product to be added: "
+            )
+            if quantity is None:
+                continue
+
+            try:
+                new_id = q.add_sales_detail(transaction_id, product_id, quantity)
+                print(f"Sales detail added successfully. Sales Details ID: {new_id}")
+
+                # Display updated products in the selected sale
+                print(f"\nUpdated products in Sale {transaction_id}:")
+
+                sales_details = q.get_all_sales_details()
+                for detail in sales_details:
+                    if str(detail[1]) == transaction_id:
+                        if detail[0] == new_id:
+                            print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]}) [NEW]")
+                        else:
+                            print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]})")
+
+            except mysql.connector.Error as err:
+                conn.rollback()
+
+                if err.errno == 1062:
+                    print("This product already exists in this sale.")
+                    print("Please update the existing quantity instead.")
+                else:
+                    print(f"Unable to add sales detail: {err}")
+
 
         elif choice == "3":
             sales_details = q.get_all_sales_details()
-            print()
-            for sales_detail in sales_details:
-                print(sales_detail)
-            update_id = input("\nEnter Sales Details Id to update quantity for: ")
-            quantity = input("\nEnter new quantity: ")
-            q.update_sales_detail_quantity(update_id, quantity)
+            print("\nSales Details:")
+            for detail in sales_details:
+                print(f"ID: {detail[0]} | Sale: {detail[1]} | {detail[4]} | Qty: {detail[3]}")
+
+            valid_detail_ids = [str(detail[0]) for detail in sales_details]
+            update_id = get_valid_id(
+                "\nEnter Sales Details ID from the list above (0 to cancel): ",
+                valid_detail_ids
+            )
+            if update_id is None:
+                continue
+
+            # Display the selected product and its current quantity
+            for detail in sales_details:
+                if str(detail[0]) == update_id:
+                    transaction_id = detail[1]
+                    product_name = detail[4]
+                    old_quantity = detail[3]
+                    break
+            else:
+                print("Sales detail not found.")
+                continue
+
+            print(f"\nSelected product: {product_name}")
+            print(f"Current quantity: {old_quantity}")
+
+            quantity = get_valid_quantity("\nEnter new quantity: ")
+            if quantity is None:
+                continue
+
+            if quantity == old_quantity:
+                print("\nQuantity is unchanged. No update needed.")
+                continue
+            try:
+                q.update_sales_detail_quantity(update_id, quantity)
+
+            except mysql.connector.Error as err:
+                conn.rollback()
+                print(f"\nUnable to update sales detail: {err}")
+                continue
+            print("\nSales detail updated successfully.")
+            print(f"Quantity changed from {old_quantity} to {quantity}.")
+
+            # Display updated products in the selected sale
+            print(f"\nUpdated products in Sale {transaction_id}:")
+
+            sales_details = q.get_all_sales_details()
+
+            for detail in sales_details:
+                if detail[1] == transaction_id:
+                    if str(detail[0]) == update_id:
+                        print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]}) [UPDATED]")
+                    else:
+                        print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]})")
+
 
         elif choice == "4":
             sales_details = q.get_all_sales_details()
-            print()
-            for sales_detail in sales_details:
-                print(sales_detail)
-            delete_id = input("\nEnter Sales Detiails Id to delete: ")
-            q.delete_sales_detail(delete_id)
+            print("\nSales Details:")
+
+            for detail in sales_details:
+                print(f"ID: {detail[0]} | Sale: {detail[1]} | {detail[4]} | Qty: {detail[3]}")
+
+            # Validate sales details ID
+            valid_detail_ids = [str(detail[0]) for detail in sales_details]
+
+            delete_id = get_valid_id(
+                "\nEnter Sales Details ID from the list above (0 to cancel): ",
+                valid_detail_ids
+            )
+
+            if delete_id is None:
+                continue
+
+            # Display the selected sales detail
+            for detail in sales_details:
+                if str(detail[0]) == delete_id:
+                    transaction_id = detail[1]
+                    product_name = detail[4]
+                    old_quantity = detail[3]
+                    break
+            else:
+                print("Sales detail not found.")
+                continue
+
+            print(f"\nSelected product: {product_name}")
+            print(f"Sale ID: {transaction_id}")
+            print(f"Current quantity: {old_quantity}")
+
+            # Confirm deletion
+            while True:
+                confirm = input(
+                    "\nAre you sure you want to delete this sales detail? (y/n): "
+                ).strip().lower()
+
+                if confirm in ("y", "n"):
+                    break
+
+                print("Invalid input. Please enter y or n.")
+
+            if confirm == "n":
+                print("Operation cancelled. Returning to main menu.")
+                continue
+            try:
+                q.delete_sales_detail(delete_id)
+
+            except mysql.connector.Error as err:
+                conn.rollback()
+                print(f"\nUnable to delete sales detail: {err}")
+                continue
+
+            # Get updated sales details
+            sales_details = q.get_all_sales_details()
+
+            # Verify that the selected sales detail was deleted
+            if any(str(detail[0]) == delete_id for detail in sales_details):
+                print("\nSales detail was not deleted.")
+                continue
+
+            print("\nSales detail deleted successfully.")
+            print(f"{product_name} (Quantity: {old_quantity}) [DELETED]")
+
+            # Display remaining products in the selected sale
+            print(f"\nUpdated products in Sale {transaction_id}:")
+
+            remaining_products = [
+                detail for detail in sales_details
+                if detail[1] == transaction_id
+            ]
+
+            if remaining_products:
+                for detail in remaining_products:
+                    print(f"{detail[2]} - {detail[4]} (Quantity: {detail[3]})")
+            else:
+                print("No remaining products in this sale.")
+
 
         elif choice == "5":
             print("\nSaved Query Options")
