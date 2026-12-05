@@ -359,37 +359,121 @@ BEGIN
             (SELECT location_id FROM `peak_ph_db`.`locations` WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506')),
         (0, (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'aspurr2@deliciousdays.com'),
             (SELECT employee_id FROM `peak_ph_db`.`employees` WHERE employee_email = 'nruggiero0@cbc.ca'),
-            (SELECT location_id FROM `peak_ph_db`.`locations` WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506'));
+            (SELECT location_id FROM `peak_ph_db`.`locations` WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506')),
+
+        -- Additional sample sales for BI reporting
+        -- Burbank: 3 additional transactions
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'aladdle0@twitter.com'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'nruggiero0@cbc.ca'),
+            (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'coscroft1@mapy.cz'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'nruggiero0@cbc.ca'),
+            (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'aladdle0@twitter.com'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'eempleton1@behance.net'),
+            (SELECT location_id FROM locations WHERE location_address = '1060 W Alameda Ave, Burbank, CA 91506')),
+
+        -- North Hollywood: 4 additional transactions
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'aspurr2@deliciousdays.com'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'daniel.foster@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'kantonignetti3@slideshare.net'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'daniel.foster@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'aspurr2@deliciousdays.com'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'daniel.foster@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'kantonignetti3@slideshare.net'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'sophia.reed@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '6150 Laurel Canyon Blvd, North Hollywood, CA 91506')),
+
+        -- Valley Glen: 2 additional transactions
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'bhiggoe4@nyu.edu'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'natalie.ward@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506')),
+
+        (0, (SELECT member_id FROM members WHERE member_email = 'bhiggoe4@nyu.edu'),
+            (SELECT employee_id FROM employees WHERE employee_email = 'natalie.ward@example.com'),
+            (SELECT location_id FROM locations WHERE location_address = '12811 Victory Blvd, Valley Glen, CA 91506'));
+
             
         -- -----------------------------------------------------
         -- Table `peak_ph_db`.`sales_details`
         -- -----------------------------------------------------
         INSERT INTO `peak_ph_db`.`sales_details` (quantity, sales_transaction_id, products_product_id)
         VALUES
-        -- sale 1（Amalia）：Energy Drink x1
-        (1, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'aladdle0@twitter.com')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Energy Drink')),
-        -- sale 1（Amalia）：Pre-Workout Shot x1
-        (1, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'aladdle0@twitter.com')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Pre-Workout Shot')),
-        -- sale 1（Amalia）：Snickers Bar x1
-        (1, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'aladdle0@twitter.com')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Snickers Bar')),
-        -- sale 2（Codee）：Energy Drink x2
-        (2, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'coscroft1@mapy.cz')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Energy Drink')),
-        -- sale 2（Codee）：Snickers Bar x1
-        (1, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'coscroft1@mapy.cz')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Snickers Bar')),
-        -- sale 3（Alain）：Pre-Workout Shot x2
-        (2, (SELECT transaction_id FROM `peak_ph_db`.`sales`
-            WHERE members_member_id = (SELECT member_id FROM `peak_ph_db`.`members` WHERE member_email = 'aspurr2@deliciousdays.com')),
-            (SELECT product_id FROM `peak_ph_db`.`products` WHERE product_name = 'Pre-Workout Shot'));
+        -- Sale 1: Amalia
+        (1, (SELECT transaction_id FROM sales WHERE transaction_id = 1),
+            (SELECT product_id FROM products WHERE product_name = 'Energy Drink')),
+
+        (1, (SELECT transaction_id FROM sales WHERE transaction_id = 1),
+            (SELECT product_id FROM products WHERE product_name = 'Pre-Workout Shot')),
+
+        (1, (SELECT transaction_id FROM sales WHERE transaction_id = 1),
+            (SELECT product_id FROM products WHERE product_name = 'Snickers Bar')),
+
+        -- Sale 2: Codee
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 2),
+            (SELECT product_id FROM products WHERE product_name = 'Energy Drink')),
+
+        (1, (SELECT transaction_id FROM sales WHERE transaction_id = 2),
+            (SELECT product_id FROM products WHERE product_name = 'Snickers Bar')),
+
+        -- Sale 3: Alain
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 3),
+            (SELECT product_id FROM products WHERE product_name = 'Pre-Workout Shot')),
+
+        -- Additional sales details for BI reporting
+
+        -- Burbank
+        -- Sale 4: Nixie
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 4),
+            (SELECT product_id FROM products WHERE product_name = 'Lifting Belt')),
+
+        (3, (SELECT transaction_id FROM sales WHERE transaction_id = 4),
+            (SELECT product_id FROM products WHERE product_name = 'Energy Drink')),
+
+        -- Sale 5: Nixie
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 5),
+            (SELECT product_id FROM products WHERE product_name = 'Pre-Workout Powder')),
+
+        -- Sale 6: Ebony
+        (4, (SELECT transaction_id FROM sales WHERE transaction_id = 6),
+            (SELECT product_id FROM products WHERE product_name = 'Protein Shake')),
+
+        -- North Hollywood
+        -- Sale 7: Daniel
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 7),
+            (SELECT product_id FROM products WHERE product_name = 'Creatine Monohydrate')),
+
+        -- Sale 8: Daniel
+        (5, (SELECT transaction_id FROM sales WHERE transaction_id = 8),
+            (SELECT product_id FROM products WHERE product_name = 'Energy Drink')),
+
+        -- Sale 9: Daniel
+        (3, (SELECT transaction_id FROM sales WHERE transaction_id = 9),
+            (SELECT product_id FROM products WHERE product_name = 'Shaker Bottle')),
+
+        -- Sale 10: Sophia
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 10),
+            (SELECT product_id FROM products WHERE product_name = 'Gym Towel')),
+
+        -- Valley Glen
+        -- Sale 11: Natalie
+        (2, (SELECT transaction_id FROM sales WHERE transaction_id = 11),
+            (SELECT product_id FROM products WHERE product_name = 'Resistance Bands')),
+
+        -- Sale 12: Natalie
+        (3, (SELECT transaction_id FROM sales WHERE transaction_id = 12),
+            (SELECT product_id FROM products WHERE product_name = 'Protein Shake'));
             
         UPDATE `peak_ph_db`.`sales` s
         JOIN (

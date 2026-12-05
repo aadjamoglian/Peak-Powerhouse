@@ -32,6 +32,20 @@ BEGIN
     where sales_details_id = details_id;
 END //
 
+##########################################
+## UPDATE SALES DETAILS PRODUCT
+##########################################
+DROP PROCEDURE IF EXISTS sp_UpdateSalesDetailsProduct//
+CREATE PROCEDURE sp_UpdateSalesDetailsProduct(
+    IN details_id INT,
+    IN new_product_id INT
+)
+BEGIN
+    UPDATE sales_details
+    SET products_product_id = new_product_id
+    WHERE sales_details_id = details_id;
+END //
+
 ############################################
 ## DELETE SALES DETAILS
 ############################################

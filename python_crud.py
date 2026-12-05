@@ -89,10 +89,13 @@ class PeakPowerhouseQueries(object):
         return results
 
     def get_all_sales_details(self):
-        """Get all sales details records"""
+        """Get all sales details records with product names"""
 
         sql = """
-        select * from sales_details
+        SELECT sales_details_id, sales_transaction_id, products_product_id, quantity, product_name
+        FROM sales_details
+        JOIN products ON sales_details.products_product_id = products.product_id
+        ORDER BY sales_details_id;
         """
 
         self.cursor.execute(sql)
@@ -210,6 +213,9 @@ class PeakPowerhouseQueries(object):
 
     def print_graph_sales_by_location(self):
         """Print Sales By Location graph"""
+        plt.clear_figure()
+        plt.plotsize(100, 18)
+
         locations = self.get_sales_by_location()
         locations_streets = []
         sales = []
@@ -235,6 +241,9 @@ class PeakPowerhouseQueries(object):
 
     def print_graph_sales_by_employee(self):
         """Print Sales By Employee graph"""
+        plt.clear_figure()
+        plt.plotsize(100, 14)
+
         employees = self.get_sales_by_employee()
         employee_names = []
         sales = []
