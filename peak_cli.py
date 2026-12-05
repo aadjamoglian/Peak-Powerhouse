@@ -387,7 +387,7 @@ def main():
             sales = q.get_all_sales()
             for sale in sales:
                 print(f"Sale Id: {sale[0]}, Total: {sale[1]}, Member Id: {sale[2]}, Employee Id: {sale[3]}, Location Id: {sale[4]}")
-            
+
             trans_id = input("\nEnter Sale Id for sale you want to update: ")
 
             print()
@@ -419,8 +419,17 @@ def main():
             sales = q.get_all_sales()
             for sale in sales:
                 print(f"Sale Id: {sale[0]}, Total: {sale[1]}, Member Id: {sale[2]}, Employee Id: {sale[3]}, Location Id: {sale[4]}")
-            
-            sale_id = input("Enter Sale Id for sale you want to delete: ")
+
+            # Validate sale ID
+            valid_sale_ids = [str(sale[0]) for sale in sales]
+
+            sale_id = get_valid_id(
+                "\nEnter Sale ID from the list above (0 to cancel): ",
+                valid_sale_ids
+            )
+
+            if sale_id is None:
+                continue
 
             sales_details = q.get_sales_details_for_sale(sale_id)
             sales_details_count = len(sales_details)
@@ -428,19 +437,40 @@ def main():
             print()
             print(f"There are {sales_details_count} sales details associated with this sale.")
             print()
-            confirm = input("Are you sure you want to delete this sale and relates sales details? (Y/N) ")
 
-            if confirm == "Y":
-                for sales_detail in sales_details:
-                    q.delete_sales_detail(sales_detail[0])
-                q.delete_sale(sale_id)
-                
+            # Confirm deletion
+            while True:
+                confirm = input(
+                    "Are you sure you want to delete this sale and its related sales details? (y/n): "
+                ).strip().lower()
 
-            elif confirm == "N":
-                print("Returning to main menu...")
+                if confirm == "y" or confirm == "n":
+                    break
+                else:
+                    print("Invalid input. Please enter y or n.")
 
+            if confirm == "n":
+                print("Operation cancelled. Returning to main menu.")
+                continue
+
+            for sales_detail in sales_details:
+                q.delete_sales_detail(sales_detail[0])
+
+            q.delete_sale(sale_id)
+
+            # Verify that the sale was deleted
+            updated_sales = q.get_all_sales()
+            sale_deleted = True
+
+            for sale in updated_sales:
+                if str(sale[0]) == sale_id:
+                    sale_deleted = False
+                    break
+
+            if sale_deleted:
+                print(f"\nSale {sale_id} deleted successfully.")
             else:
-                print("Invalid option, returning to main menu...")
+                print("\nSale was not deleted.")
 
         elif choice == "8":
             print("\nSaved Query Options")

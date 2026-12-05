@@ -145,6 +145,11 @@ class PeakPowerhouseQueries(object):
         sql = "CALL sp_GetSalesDetailsBySale(%s)"
         self.cursor.execute(sql, (transaction_id,))
         results = self.cursor.fetchall()
+
+        # Clear any remaining result sets
+        while self.cursor.nextset():
+            pass
+
         return results
 
     def add_sales_detail(self, transaction_id, product_id, quantity):
