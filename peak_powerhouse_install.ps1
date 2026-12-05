@@ -15,6 +15,7 @@ try {
 }
 catch {
     Write-Warning "DDL and Stored Procedure did not load properly: $($_Exception.Message)"
+    Write-Host "Try again, or attempt manual install."
 }
 try {
     Write-Host "Initiating program now..."
@@ -22,6 +23,7 @@ try {
 }
 catch {
     Write-Warning "Failure initiating program: $($_Exception.Message)"
+    Write-Hose "Something went wrong... unable to start program."
 }
 Write-Host "Quick install closing now..."
 
