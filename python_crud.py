@@ -140,6 +140,18 @@ class PeakPowerhouseQueries(object):
         results = self.cursor.fetchall()
         return results
 
+    def get_sales_details_for_sale(self, transaction_id):
+        """Get sales details for specific sale"""
+        sql = "CALL sp_GetSalesDetailsBySale(%s)"
+        self.cursor.execute(sql, (transaction_id,))
+        results = self.cursor.fetchall()
+
+        # Clear any remaining result sets
+        while self.cursor.nextset():
+            pass
+
+        return results
+
     def add_sales_detail(self, transaction_id, product_id, quantity):
         """Add a product to a sale and return the new sales_details_id."""
         sql = "CALL sp_AddSalesDetails(%s, %s, %s, @new_id)"
@@ -164,6 +176,32 @@ class PeakPowerhouseQueries(object):
         """Delete a sales detail by its ID."""
         sql = "CALL sp_DeleteSalesDetails(%s)"
         self.cursor.execute(sql, (details_id,))
+        self._commit()
+        return self.cursor.rowcount
+
+    def add_sale(self, member_id, employee_id, location_id):
+        """Add a sale"""
+        sql = "CALL sp_AddSale(%s, %s, %s, @new_id)"
+        self.cursor.execute(sql, (member_id, employee_id, location_id))
+        while self.cursor.nextset():
+            pass
+        self.cursor.execute("SELECT @new_id")
+        new_id = self.cursor.fetchone()[0]
+
+        self._commit()
+        return new_id
+
+    def update_sale(self, trans_id, member_id, employee_id, location_id):
+        """Update a sale"""
+        sql = "CALL sp_UpdateSale(%s, %s, %s, %s)"
+        self.cursor.execute(sql, (trans_id, member_id, employee_id, location_id))
+        self._commit()
+        return self.cursor.rowcount
+
+    def delete_sale(self, trans_id):
+        """Delete sale"""
+        sql = "CALL sp_DeleteSale(%s)"
+        self.cursor.execute(sql, (trans_id,))
         self._commit()
         return self.cursor.rowcount
 
